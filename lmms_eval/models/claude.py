@@ -35,13 +35,13 @@ API_KEY = os.getenv("ANTHROPIC_API_KEY", "YOUR_API_KEY")
 class Claude(lmms):
     def __init__(
         self,
-        model_version: str = "claude-3-opus-20240229",
+        model_version: str = "claude-3-7-sonnet-20250219",
         image_token: str = "<image>",  # Use to separate interleaved image and text
         system_prompt: str = "",  # Whether you want some special system prompt here
         modality: str = "image",
         max_frames_num: int = 10,
-        continual_mode: bool = False,
-        response_persistent_folder: str = None,
+        continual_mode: bool = True,
+        response_persistent_folder: str = "/scratch/tashkovs/lemonade-output/claude_response",
         **kwargs,
     ) -> None:
         super().__init__()

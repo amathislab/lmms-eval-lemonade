@@ -227,6 +227,7 @@
   - egoschema_mcppl
   - egoschema_subset_mcppl
   - egoschema_subset
+- [Lemonade](https://github.com/amathislab/EPFL-Smart-Kitchen)
 - [LongVideoBench](https://github.com/longvideobench/LongVideoBench)
 - [MovieChat](https://github.com/rese1f/MovieChat) (moviechat)
   - Global Mode for entire video (moviechat_global)
@@ -323,7 +324,6 @@
   - VDC Background Caption (background_test)
   - VDC Main Object Caption (main_object_test)
 
-- [VideoEval-Pro](https://tiger-ai-lab.github.io/VideoEval-Pro/) (videoevalpro)
 
 
 ## 4. Text Tasks

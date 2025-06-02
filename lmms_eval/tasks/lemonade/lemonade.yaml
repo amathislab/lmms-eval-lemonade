@@ -1,0 +1,32 @@
+dataset_path: "csv" # Had to do this as the `datasets.load_dataset` function expects 'csv' as a first argument when loading from a local file.
+dataset_kwargs:
+  data_files: "./lemonade_cache/MCQs/lemonade_benchmark.csv"
+  token: True # Auxiliary arguments that `datasets.load_dataset` accepts. This can be used to specify arguments such as `data_files` or `data_dir` if you want to use local datafiles such as json or csv.
+  local_files_only: True
+task: "lemonade"
+test_split: train
+output_type: generate_until
+doc_to_visual: !function utils.lemonade_doc_to_visual
+doc_to_text: !function utils.lemonade_doc_to_text
+doc_to_target: "Correct Answer"
+
+generation_kwargs:
+  max_new_tokens: 128
+  temperature: 0
+  do_sample: false
+
+process_results: !function utils.lemonade_process_results
+metric_list:
+  - metric: acc
+    aggregation: !function utils.lemonade_aggregate_results
+    higher_is_better: true
+
+lmms_eval_specific_kwargs:
+  default:
+    pre_prompt: "Answer the following multiple-choice question using the given images.\n"
+    post_prompt: "\nRespond only with the letter of the correct answer."
+
+    # Used just as a sanity check:
+    # pre_prompt: "First explain how many images do you see and what is on them and then answer the following multiple-choice question using the given images.\n"
+    # pre_prompt: "First answer how many images do you see and then give description for each of them.\n"
+    # post_prompt: "\n"

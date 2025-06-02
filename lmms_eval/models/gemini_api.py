@@ -38,7 +38,7 @@ except Exception as e:
 class GeminiAPI(lmms):
     def __init__(
         self,
-        model_version: str = "gemini-1.5-pro",
+        model_version: str = "gemini-2.0-flash",
         # modality: str = "image",
         timeout: int = 120,
         continual_mode: bool = True,
